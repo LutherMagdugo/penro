@@ -1,0 +1,272 @@
+/* =========================
+   PAGE LAYOUT
+========================= */
+.coa-page {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.coa-page h1 {
+  text-align: center;
+  color: #006400;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+.coa-search {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.coa-search input {
+  width: 500px;
+  max-width: 90%;
+  padding: 1rem 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.coa-search input:focus {
+  border-color: #006400;
+  box-shadow: 0 0 10px rgba(0,100,0,0.3);
+}
+
+/* =========================
+   RECORDS TABLE
+========================= */
+#recordsTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  background: #fff;
+  overflow-x: auto;
+  display: block; /* allows horizontal scroll on small screens */
+}
+
+#recordsTable th, #recordsTable td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: center;
+  word-wrap: break-word;
+  border-radius: 4px;
+  background: #fff;
+}
+
+#recordsTable th {
+  background: #006400;
+  color: #fff;
+  font-weight: bold;
+}
+
+#recordsTable tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* PPE Class Column */
+#recordsTable th.ppe-class, #recordsTable td.ppe-class {
+  width: 150px;
+  min-width: 120px;
+  max-width: 300px;
+}
+
+/* Date Acquired Column */
+#recordsTable th.date-acquired, #recordsTable td.date-acquired {
+  width: 100px;
+  min-width: 100px;
+  max-width: 200px;
+}
+
+/* Table Buttons */
+#recordsTable button {
+  background: #006400;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 2px;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+#recordsTable button:hover {
+  background: #228B22;
+}
+
+/* =========================
+   COA MODAL
+========================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 4% auto;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 700px;
+  max-width: 95%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* =========================
+   COA TABLE INSIDE MODAL
+========================= */
+.coa-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.coa-table th, .coa-table td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  border-radius: 4px;
+  word-wrap: break-word;
+}
+
+.coa-table th {
+  background: #006400;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Inputs inside modal table */
+.coa-table input, .coa-table textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* =========================
+   SIGNATURES
+========================= */
+.coa-signatures {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap; /* allow stacking on small screens */
+}
+
+.coa-signatures div {
+  flex: 1 1 200px; /* min width 200px, flexible */
+  text-align: center;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 6px;
+  background: #f9f9f9;
+  margin-bottom: 1rem; /* spacing for stacked divs */
+}
+
+.coa-signatures label {
+  display: block;
+  font-weight: bold;
+  color: #006400;
+  margin-bottom: 0.5rem;
+}
+
+.coa-signatures input {
+  width: 90%;
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* =========================
+   EXPORT BUTTON
+========================= */
+#exportBtn {
+  display: block;
+  margin: 2rem auto 0;
+  background: #006400;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+#exportBtn:hover {
+  background: #228B22;
+}
+
+/* =========================
+   MEDIA QUERIES FOR RESPONSIVENESS
+========================= */
+@media screen and (max-width: 768px) {
+  .coa-search input {
+    width: 90%; /* full width on mobile */
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+  }
+
+  #recordsTable th, #recordsTable td {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .coa-table th, .coa-table td {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .coa-table input, .coa-table textarea {
+    padding: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    width: 95%; /* modal nearly full width */
+    margin: 2% auto;
+    padding: 1rem;
+  }
+
+  #exportBtn {
+    width: 90%;
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 768px) {
+  .graphs-container {
+    flex-direction: column;
+  }
+}
